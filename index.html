@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEORA® Brand Guidelines</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Core Colors */
+            --leora-black: #000000;
+            --leora-white: #ffffff;
+            
+            /* Neutral Scale */
+            --neutral-50: #fafafa;
+            --neutral-100: #f4f4f5;
+            --neutral-200: #e4e4e7;
+            --neutral-300: #d1d1d6;
+            --neutral-400: #a1a1aa;
+            --neutral-500: #71717a;
+            --neutral-600: #52525b;
+            --neutral-700: #3f3f46;
+            --neutral-800: #27272a;
+            --neutral-900: #18181b;
+            --neutral-950: #09090b;
+            
+            /* Semantic */
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            
+            /* Typography - System Fonts */
+            --font-brand: system-ui, -apple-system, 'Segoe UI', sans-serif;
+            --font-display: system-ui, -apple-system, 'Segoe UI', sans-serif;
+            --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            --font-mono: 'SF Mono', 'Monaco', 'Cascadia Code', 'Roboto Mono', monospace;
+            
+            /* Animation */
+            --ease: cubic-bezier(0.4, 0, 0.2, 1);
+            --spring: cubic-bezier(0.5, 1, 0.75, 1.25);
+        }
+
+        /* Dark Theme */
+        body {
+            font-family: var(--font-body);
+            background: var(--leora-black);
+            color: var(--neutral-200);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Loading Screen */
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: var(--leora-black);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeOut 0.5s ease 1.5s forwards;
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; pointer-events: none; }
+        }
+
+        .loader-logo {
+            width: 60px;
+            height: 75px;
+            position: relative;
+            transform: skewX(-15deg);
+            animation: pulse 1.5s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: skewX(-15deg) scale(1); }
+            50% { opacity: 1; transform: skewX(-15deg) scale(1.05); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 72px;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--neutral-900);
+            z-index: 1000;
+            transition: all 0.3s var(--ease);
+        }
+
+        nav.scrolled {
+            height: 64px;
+            background: rgba(0, 0, 0, 0.95);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            height: 100%;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            transition: transform 0.3s var(--ease);
+        }
+
+        .nav-logo:hover {
+            transform: translateX(2px);
+        }
+
+        .logo-mark {
+            width: 32px;
+            height: 40px;
+            position: relative;
+            transform: skewX(-15deg);
+        }
+
+        .logo-v, .logo-h {
+            position: absolute;
+            background: linear-gradient(135deg, var(--neutral-100), var(--neutral-400));
+        }
+
+        .logo-v {
+            width: 7px;
+            height: 32px;
+            top: 0;
+            left: 0;
+        }
+
+        .logo-h {
+            width: 28px;
+            height: 7px;
+            bottom: 0;
+            left: 0;
+        }
+
+        .nav-brand-text {
+            font-weight: 900;
+            font-size: 1.25rem;
+            letter-spacing: 0.15em;
+            color: var(--neutral-100);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: var(--neutral-400);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--neutral-100);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--neutral-100);
+            transition: width 0.3s var(--ease);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding-top: 72px;
+            overflow: hidden;
+            background: radial-gradient(ellipse at 20% 30%, var(--neutral-900) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 70%, var(--neutral-950) 0%, transparent 50%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(var(--neutral-900) 1px, transparent 1px),
+                linear-gradient(90deg, var(--neutral-900) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.1;
+            animation: grid 20s linear infinite;
+        }
+
+        @keyframes grid {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            text-align: center;
+            max-width: 1200px;
+            padding: 4rem 2rem;
+            animation: heroEntry 1s var(--ease);
+        }
+
+        @keyframes heroEntry {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--neutral-900);
+            border: 1px solid var(--neutral-800);
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--neutral-400);
+            margin-bottom: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .hero-title {
+            font-weight: 900;
+            font-size: clamp(3rem, 10vw, 8rem);
+            line-height: 0.9;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(180deg, var(--leora-white) 0%, var(--neutral-400) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.125rem, 2vw, 1.5rem);
+            color: var(--neutral-500);
+            margin-bottom: 3rem;
+            letter-spacing: 0.02em;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            background: var(--neutral-100);
+            color: var(--leora-black);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 8px;
+            transition: all 0.3s var(--ease);
+            cursor: pointer;
+            border: none;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Section Base */
+        .section {
+            padding: 8rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            font-family: var(--font-mono);
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--neutral-500);
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.875rem, 4vw, 3.75rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            color: var(--neutral-100);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-description {
+            font-size: 1.125rem;
+            color: var(--neutral-400);
+            max-width: 800px;
+            line-height: 1.7;
+        }
+
+        /* Logo Construction */
+        .logo-showcase {
+            background: var(--neutral-950);
+            border: 1px solid var(--neutral-900);
+            border-radius: 24px;
+            padding: 4rem;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-showcase::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                var(--neutral-900) 0,
+                var(--neutral-900) 1px,
+                transparent 1px,
+                transparent 40px
+            ),
+            repeating-linear-gradient(
+                90deg,
+                var(--neutral-900) 0,
+                var(--neutral-900) 1px,
+                transparent 1px,
+                transparent 40px
+            );
+            opacity: 0.2;
+        }
+
+        .logo-main {
+            position: relative;
+            width: 240px;
+            height: 300px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-large {
+            width: 120px;
+            height: 150px;
+            position: relative;
+            transform: skewX(-15deg);
+            animation: logoFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: skewX(-15deg) translateY(0); }
+            50% { transform: skewX(-15deg) translateY(-10px); }
+        }
+
+        .logo-large .logo-v {
+            width: 27px;
+            height: 120px;
+            box-shadow: 0 4px 20px rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-large .logo-h {
+            width: 105px;
+            height: 27px;
+            box-shadow: 0 4px 20px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Logo Variations Grid */
+        .variations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .variant-card {
+            background: var(--neutral-950);
+            border: 1px solid var(--neutral-900);
+            border-radius: 16px;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: all 0.3s var(--ease);
+            cursor: pointer;
+        }
+
+        .variant-card:hover {
+            border-color: var(--neutral-700);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .variant-label {
+            font-size: 0.875rem;
+            color: var(--neutral-500);
+            margin-top: 1.5rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+        }
+
+        /* Color Palette */
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .color-card {
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--neutral-950);
+            border: 1px solid var(--neutral-900);
+            transition: all 0.2s var(--ease);
+            cursor: pointer;
+        }
+
+        .color-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .color-display {
+            height: 120px;
+            position: relative;
+        }
+
+        .color-info {
+            padding: 1rem;
+        }
+
+        .color-name {
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+            color: var(--neutral-200);
+        }
+
+        .color-hex {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--neutral-500);
+        }
+
+        /* Typography Specimen */
+        .type-specimen {
+            background: var(--neutral-950);
+            border: 1px solid var(--neutral-900);
+            border-radius: 16px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .type-display {
+            font-size: 3rem;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            color: var(--neutral-100);
+            font-weight: 900;
+        }
+
+        /* Icon Grid */
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .icon-card {
+            text-align: center;
+        }
+
+        .icon-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 180px;
+            margin-bottom: 1rem;
+        }
+
+        .app-icon {
+            position: relative;
+            transition: transform 0.3s var(--ease);
+            cursor: pointer;
+        }
+
+        .app-icon:hover {
+            transform: scale(1.1) rotate(-2deg);
+        }
+
+        .icon-ios {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--neutral-800) 0%, var(--neutral-900) 100%);
+            border-radius: 27px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .icon-android {
+            width: 120px;
+            height: 120px;
+            background: var(--leora-black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--neutral-800);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Interactive Elements */
+        .interactive-demo {
+            background: var(--neutral-950);
+            border: 1px solid var(--neutral-900);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .demo-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .demo-button {
+            padding: 0.75rem 1.5rem;
+            background: var(--neutral-800);
+            color: var(--neutral-100);
+            border: 1px solid var(--neutral-700);
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s var(--ease);
+        }
+
+        .demo-button:hover {
+            background: var(--neutral-700);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--neutral-950);
+            border-top: 1px solid var(--neutral-900);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-text {
+            color: var(--neutral-500);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-copyright {
+            color: var(--neutral-600);
+            font-size: 0.75rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .variations-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .color-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.5s var(--ease) forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Copy Feedback */
+        .copy-feedback {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--success);
+            color: var(--leora-white);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transform: translateX(400px);
+            transition: transform 0.3s var(--ease);
+            z-index: 1000;
+        }
+
+        .copy-feedback.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader">
+        <div class="loader-logo">
+            <div class="logo-v"></div>
+            <div class="logo-h"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="nav">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <div class="logo-mark">
+                    <div class="logo-v"></div>
+                    <div class="logo-h"></div>
+                </div>
+                <span class="nav-brand-text">LEORA®</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#brand">Brand</a></li>
+                <li><a href="#logo">Logo</a></li>
+                <li><a href="#colors">Colors</a></li>
+                <li><a href="#typography">Typography</a></li>
+                <li><a href="#icons">Icons</a></li>
+                <li><a href="#resources">Resources</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Brand Guidelines 3.0</div>
+            <h1 class="hero-title">LEORA®</h1>
+            <p class="hero-subtitle">Order in Tasks & Money</p>
+            <button class="cta-button" onclick="scrollToSection('brand')">
+                Explore Guidelines
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M7 13L10 10L7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- Brand Foundation -->
+    <section id="brand" class="section">
+        <div class="section-header">
+            <div class="section-label">01 — FOUNDATION</div>
+            <h2 class="section-title">Brand Foundation</h2>
+            <p class="section-description">
+                LEORA represents precision, clarity, and sophistication in financial management. 
+                Our minimalist identity conveys professionalism through a refined monochromatic palette.
+            </p>
+        </div>
+
+        <div class="variations-grid">
+            <div class="variant-card">
+                <h3 style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--neutral-200);">Mission</h3>
+                <p style="color: var(--neutral-500); line-height: 1.6;">
+                    Empowering financial clarity through intuitive tools that bring order to personal and business finances.
+                </p>
+            </div>
+            <div class="variant-card">
+                <h3 style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--neutral-200);">Vision</h3>
+                <p style="color: var(--neutral-500); line-height: 1.6;">
+                    Becoming the global standard for financial management through innovative, user-centric solutions.
+                </p>
+            </div>
+            <div class="variant-card">
+                <h3 style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--neutral-200);">Values</h3>
+                <p style="color: var(--neutral-500); line-height: 1.6;">
+                    Precision • Transparency • Security • Innovation • Simplicity
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Logo System -->
+    <section id="logo" class="section">
+        <div class="section-header">
+            <div class="section-label">02 — LOGO SYSTEM</div>
+            <h2 class="section-title">Logo Construction</h2>
+            <p class="section-description">
+                The LEORA logo features a distinctive 15° italic angle, representing forward momentum 
+                and progress in financial management.
+            </p>
+        </div>
+
+        <div class="logo-showcase">
+            <div class="logo-main">
+                <div class="logo-large">
+                    <div class="logo-v"></div>
+                    <div class="logo-h"></div>
+                </div>
+            </div>
+        </div>
+
+        <h3 style="font-size: 1.5rem; margin-bottom: 2rem; color: var(--neutral-200);">Logo Variations</h3>
+        <div class="variations-grid">
+            <div class="variant-card">
+                <div style="height: 120px; display: flex; align-items: center; justify-content: center;">
+                    <div class="logo-mark" style="transform: skewX(-15deg) scale(1.5);">
+                        <div class="logo-v"></div>
+                        <div class="logo-h"></div>
+                    </div>
+                </div>
+                <div class="variant-label">Primary Mark</div>
+            </div>
+            <div class="variant-card">
+                <div style="height: 120px; display: flex; align-items: center; justify-content: center;">
+                    <div style="font-weight: 900; font-size: 2.25rem; letter-spacing: 0.1em;">LEORA</div>
+                </div>
+                <div class="variant-label">Wordmark</div>
+            </div>
+            <div class="variant-card">
+                <div style="height: 120px; display: flex; align-items: center; justify-content: center; gap: 1.25rem;">
+                    <div class="logo-mark">
+                        <div class="logo-v"></div>
+                        <div class="logo-h"></div>
+                    </div>
+                    <div style="font-weight: 900; font-size: 1.75rem;">LEORA</div>
+                </div>
+                <div class="variant-label">Horizontal Lock-up</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Color System -->
+    <section id="colors" class="section">
+        <div class="section-header">
+            <div class="section-label">03 — COLOR SYSTEM</div>
+            <h2 class="section-title">Color Palette</h2>
+            <p class="section-description">
+                A sophisticated monochromatic system providing maximum flexibility 
+                while maintaining brand consistency.
+            </p>
+        </div>
+
+        <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--neutral-200);">Primary Colors</h3>
+        <div class="color-grid">
+            <div class="color-card" onclick="copyColor('#000000')">
+                <div class="color-display" style="background: #000000;"></div>
+                <div class="color-info">
+                    <div class="color-name">Absolute Black</div>
+                    <div class="color-hex">#000000</div>
+                </div>
+            </div>
+            <div class="color-card" onclick="copyColor('#FFFFFF')">
+                <div class="color-display" style="background: #FFFFFF;"></div>
+                <div class="color-info">
+                    <div class="color-name">Pure White</div>
+                    <div class="color-hex">#FFFFFF</div>
+                </div>
+            </div>
+            <div class="color-card" onclick="copyColor('#18181B')">
+                <div class="color-display" style="background: #18181B;"></div>
+                <div class="color-info">
+                    <div class="color-name">Neutral 900</div>
+                    <div class="color-hex">#18181B</div>
+                </div>
+            </div>
+            <div class="color-card" onclick="copyColor('#71717A')">
+                <div class="color-display" style="background: #71717A;"></div>
+                <div class="color-info">
+                    <div class="color-name">Neutral 500</div>
+                    <div class="color-hex">#71717A</div>
+                </div>
+            </div>
+            <div class="color-card" onclick="copyColor('#E4E4E7')">
+                <div class="color-display" style="background: #E4E4E7;"></div>
+                <div class="color-info">
+                    <div class="color-name">Neutral 200</div>
+                    <div class="color-hex">#E4E4E7</div>
+                </div>
+            </div>
+            <div class="color-card" onclick="copyColor('#09090B')">
+                <div class="color-display" style="background: #09090B;"></div>
+                <div class="color-info">
+                    <div class="color-name">Neutral 950</div>
+                    <div class="color-hex">#09090B</div>
+                </div>
+            </div>
+        </div>
+
+        <h3 style="font-size: 1.5rem; margin: 3rem 0 1.5rem; color: var(--neutral-200);">Semantic Colors</h3>
+        <div class="color-grid">
+            <div class="color-card" onclick="copyColor('#10B981')">
+                <div class="color-display" style="background: #10B981;"></div>
+                <div class="color-info">
+                    <div class="color-name">Success</div>
+                    <div class="color-hex">#10B981</div>
+                </div>
+            </div>
+            <div class="color-card" onclick="copyColor('#EF4444')">
+                <div class="color-display" style="background: #EF4444;"></div>
+                <div class="color-info">
+                    <div class="color-name">Error</div>
+                    <div class="color-hex">#EF4444</div>
+                </div>
+            </div>
+            <div class="color-card" onclick="copyColor('#F59E0B')">
+                <div class="color-display" style="background: #F59E0B;"></div>
+                <div class="color-info">
+                    <div class="color-name">Warning</div>
+                    <div class="color-hex">#F59E0B</div>
+                </div>
+            </div>
+            <div class="color-card" onclick="copyColor('#3B82F6')">
+                <div class="color-display" style="background: #3B82F6;"></div>
+                <div class="color-info">
+                    <div class="color-name">Info</div>
+                    <div class="color-hex">#3B82F6</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Typography -->
+    <section id="typography" class="section">
+        <div class="section-header">
+            <div class="section-label">04 — TYPOGRAPHY</div>
+            <h2 class="section-title">Type System</h2>
+            <p class="section-description">
+                A carefully curated type system combining geometric precision with optimal readability 
+                for digital and print applications.
+            </p>
+        </div>
+
+        <div class="type-specimen">
+            <div class="type-display">Financial Excellence</div>
+            <p style="color: var(--neutral-400); margin-bottom: 2rem;">
+                Primary typeface for headlines and brand communications. 
+                Clean, modern, and highly legible across all sizes.
+            </p>
+            <div style="display: grid; gap: 1rem;">
+                <div style="font-size: 2.25rem; font-weight: 900;">Display Text</div>
+                <div style="font-size: 1.5rem; font-weight: 700;">Headline Text</div>
+                <div style="font-size: 1rem; color: var(--neutral-400);">Body text for extended reading</div>
+                <div style="font-family: var(--font-mono); font-size: 0.875rem; color: var(--neutral-500);">Code: font-family: system-ui;</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Icons -->
+    <section id="icons" class="section">
+        <div class="section-header">
+            <div class="section-label">05 — APPLICATION ICONS</div>
+            <h2 class="section-title">Platform Icons</h2>
+            <p class="section-description">
+                Platform-specific adaptations maintaining brand consistency while respecting 
+                individual platform guidelines.
+            </p>
+        </div>
+
+        <div class="icon-grid">
+            <div class="icon-card">
+                <div class="icon-wrapper">
+                    <div class="app-icon icon-ios">
+                        <div class="logo-mark">
+                            <div class="logo-v"></div>
+                            <div class="logo-h"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="variant-label">iOS</div>
+            </div>
+            <div class="icon-card">
+                <div class="icon-wrapper">
+                    <div class="app-icon icon-android">
+                        <div class="logo-mark">
+                            <div class="logo-v"></div>
+                            <div class="logo-h"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="variant-label">Android</div>
+            </div>
+            <div class="icon-card">
+                <div class="icon-wrapper">
+                    <div class="app-icon icon-ios" style="background: linear-gradient(145deg, var(--neutral-850), var(--leora-black));">
+                        <div class="logo-mark">
+                            <div class="logo-v"></div>
+                            <div class="logo-h"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="variant-label">macOS</div>
+            </div>
+            <div class="icon-card">
+                <div class="icon-wrapper">
+                    <div class="app-icon" style="width: 120px; height: 120px; background: var(--neutral-900); display: flex; align-items: center; justify-content: center;">
+                        <div class="logo-mark">
+                            <div class="logo-v"></div>
+                            <div class="logo-h"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="variant-label">Windows</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Demo -->
+    <section id="interactive" class="section">
+        <div class="section-header">
+            <div class="section-label">06 — INTERACTIVE</div>
+            <h2 class="section-title">Brand in Action</h2>
+            <p class="section-description">
+                Experience the brand elements with interactive demonstrations.
+            </p>
+        </div>
+
+        <div class="interactive-demo">
+            <h3 style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--neutral-200);">Logo Animation States</h3>
+            <div id="animated-logo" style="height: 150px; display: flex; align-items: center; justify-content: center;">
+                <div class="logo-mark" style="transform: skewX(-15deg) scale(2);">
+                    <div class="logo-v"></div>
+                    <div class="logo-h"></div>
+                </div>
+            </div>
+            <div class="demo-buttons">
+                <button class="demo-button" onclick="animateLogo('pulse')">Pulse</button>
+                <button class="demo-button" onclick="animateLogo('rotate')">Rotate</button>
+                <button class="demo-button" onclick="animateLogo('scale')">Scale</button>
+                <button class="demo-button" onclick="animateLogo('reset')">Reset</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources -->
+    <section id="resources" class="section">
+        <div class="section-header">
+            <div class="section-label">07 — RESOURCES</div>
+            <h2 class="section-title">Download Assets</h2>
+            <p class="section-description">
+                Access the complete brand toolkit for consistent application across all mediums.
+            </p>
+        </div>
+
+        <div class="variations-grid">
+            <div class="variant-card" onclick="showDownloadMessage()">
+                <h3 style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--neutral-200);">Logo Package</h3>
+                <p style="color: var(--neutral-500); margin-bottom: 1.5rem;">All logo variations in SVG, PNG, and PDF formats</p>
+                <button class="demo-button" style="width: 100%;">Download</button>
+            </div>
+            <div class="variant-card" onclick="showDownloadMessage()">
+                <h3 style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--neutral-200);">Icon Set</h3>
+                <p style="color: var(--neutral-500); margin-bottom: 1.5rem;">Platform-specific app icons in all required sizes</p>
+                <button class="demo-button" style="width: 100%;">Download</button>
+            </div>
+            <div class="variant-card" onclick="showDownloadMessage()">
+                <h3 style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--neutral-200);">Brand Manual</h3>
+                <p style="color: var(--neutral-500); margin-bottom: 1.5rem;">Complete PDF guidelines with usage examples</p>
+                <button class="demo-button" style="width: 100%;">Download</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="logo-mark">
+                    <div class="logo-v"></div>
+                    <div class="logo-h"></div>
+                </div>
+                <span style="font-weight: 900; font-size: 1.25rem; color: var(--neutral-200);">LEORA®</span>
+            </div>
+            <p class="footer-text">Order in Tasks & Money</p>
+            <p class="footer-text">Premium financial management platform built on precision and clarity.</p>
+            <p class="footer-copyright">© 2025 LEORA Financial Systems. All rights reserved. Version 3.0</p>
+        </div>
+    </footer>
+
+    <!-- Copy Feedback -->
+    <div id="copyFeedback" class="copy-feedback">Color copied to clipboard!</div>
+
+    <script>
+        // Navigation scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                const offset = 100;
+                const targetPosition = section.getBoundingClientRect().top + window.pageYOffset - offset;
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // Copy color to clipboard
+        function copyColor(hex) {
+            navigator.clipboard.writeText(hex).then(() => {
+                const feedback = document.getElementById('copyFeedback');
+                feedback.textContent = `${hex} copied to clipboard!`;
+                feedback.classList.add('show');
+                setTimeout(() => {
+                    feedback.classList.remove('show');
+                }, 2000);
+            });
+        }
+
+        // Animate logo
+        function animateLogo(type) {
+            const logo = document.querySelector('#animated-logo .logo-mark');
+            logo.style.transition = 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+            
+            switch(type) {
+                case 'pulse':
+                    logo.style.animation = 'pulse 1s ease infinite';
+                    break;
+                case 'rotate':
+                    logo.style.transform = 'skewX(-15deg) scale(2) rotate(360deg)';
+                    setTimeout(() => {
+                        logo.style.transform = 'skewX(-15deg) scale(2)';
+                    }, 500);
+                    break;
+                case 'scale':
+                    logo.style.transform = 'skewX(-15deg) scale(2.5)';
+                    setTimeout(() => {
+                        logo.style.transform = 'skewX(-15deg) scale(2)';
+                    }, 500);
+                    break;
+                case 'reset':
+                    logo.style.animation = '';
+                    logo.style.transform = 'skewX(-15deg) scale(2)';
+                    break;
+            }
+        }
+
+        // Show download message
+        function showDownloadMessage() {
+            const feedback = document.getElementById('copyFeedback');
+            feedback.textContent = 'Download starting...';
+            feedback.classList.add('show');
+            setTimeout(() => {
+                feedback.classList.remove('show');
+            }, 2000);
+        }
+
+        // Add intersection observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
